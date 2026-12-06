@@ -2,6 +2,9 @@
 
 A modern, touch-friendly Home Assistant dashboard built for NSPanel displays (480×480, and 480×890 for the NSPanel Pro 120). All configuration is done in-browser and stored server-side, so any panel can pick up any room with no rebuild or file editing required.
 
+<img width="953" height="1270" alt="image" src="https://github.com/user-attachments/assets/b47b5ed2-ef63-4425-bd24-71a2350471e5" />
+
+
 ## Features
 
 - 🎨 Gradient design with selectable Google Fonts, fully themeable via CSS variables
