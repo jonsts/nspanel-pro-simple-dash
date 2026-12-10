@@ -21,6 +21,28 @@ A modern, touch-friendly Home Assistant dashboard built for NSPanel displays (48
 - 🔗 URL params for permalinks, debug access, and standalone screensaver mode
 - 🖌️ `custom.css` override file so you can restyle without touching the repo
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/living-room.png" width="240" alt="Room view, dark theme"><br>Room view (dark theme)</td>
+    <td align="center"><img src="docs/screenshots/kitchen-light.png" width="240" alt="Room view, light theme"><br>Light theme, set per room</td>
+    <td align="center"><img src="docs/screenshots/media.png" width="240" alt="Media player page"><br>Media player page</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/climate.png" width="240" alt="Climate control"><br>Climate control</td>
+    <td align="center"><img src="docs/screenshots/weather.png" width="240" alt="Weather forecast"><br>Weather forecast</td>
+    <td align="center"><img src="docs/screenshots/screensaver.png" width="240" alt="Screensaver"><br>Screensaver</td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="docs/screenshots/pro120.png" width="250" alt="NSPanel Pro 120 layout"><br>
+  NSPanel Pro 120 (480×890) layout
+</p>
+
+<sub>Screenshots use demo data.</sub>
+
 ## Quick Start
 
 1. **First time setup** — build and start the container:
