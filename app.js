@@ -2680,9 +2680,24 @@ function updateScreensaverClock() {
     
     if (config.screensaverWeather && entityStates[config.screensaverWeather]) {
         const weatherState = entityStates[config.screensaverWeather];
-        
+
+        // A plain temperature sensor (e.g. a weather station) shows just its reading
+        if (config.screensaverWeather.startsWith('sensor.')) {
+            const value = parseFloat(weatherState.state);
+            if (isNaN(value)) {
+                setDisplayIfChanged(weatherElement, 'none');
+                return;
+            }
+            const unit = weatherState.attributes.unit_of_measurement || '°C';
+            setTextIfChanged(weatherIcon, 'thermostat');
+            setTextIfChanged(weatherTemp, `${Math.round(value)}${unit}`);
+            setTextIfChanged(weatherCondition, '');
+            setDisplayIfChanged(weatherElement, 'flex');
+            return;
+        }
+
         setTextIfChanged(weatherIcon, WEATHER_ICONS[weatherState.state] || 'cloud');
-        
+
         // Show weather temperature
         if (weatherState.attributes.temperature !== undefined) {
             const temp = Math.round(weatherState.attributes.temperature);
@@ -2905,7 +2920,7 @@ function showGlobalSettings() {
             <div class="form-group">
                 <label class="form-label">Weather Entity (Optional)</label>
                 <input type="text" class="form-input" id="screensaverWeatherEntityInput" placeholder="weather.home" value="${globalConfig.screensaverWeather || ''}">
-                <small style="color: #888; font-size: 12px;">Weather entity shown on screensaver</small>
+                <small style="color: #888; font-size: 12px;">Weather entity shown on screensaver, or a temperature sensor (e.g. a weather station)</small>
             </div>
             <div class="form-group">
                 <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
@@ -3036,7 +3051,7 @@ function showRoomEditor(mode, roomIdx) {
         <div class="form-group">
             <label class="form-label">Screensaver Weather Entity (Optional)</label>
             <input type="text" class="form-input" id="screensaverWeatherInput" placeholder="weather.home" value="${roomData.screensaverWeather || ''}">
-            <small style="color: #888; font-size: 12px;">Shows weather on screensaver</small>
+            <small style="color: #888; font-size: 12px;">Shows weather on screensaver. A temperature sensor (e.g. a weather station) shows just its reading.</small>
         </div>
 
         <div class="form-group">
